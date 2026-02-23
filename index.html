@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spartakus Sp. z o.o. | Potęga, Zdrowie, Triumf</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sparta: {
+                            red: '#8B0000',
+                            dark: '#111111',
+                            gold: '#D4AF37',
+                            light: '#F5F5DC'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        .greek-border {
+            border: 4px solid #D4AF37;
+            padding: 4px;
+            background-clip: content-box;
+            background-image: repeating-linear-gradient(45deg, #111 0, #111 2px, transparent 2px, transparent 8px);
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(17, 17, 17, 0.8), rgba(139, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1608678854045-8ce6984e724a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+        .gold-gradient {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Age Gate Modal */
+        #age-gate {
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Age Verification Modal -->
+    <div id="age-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90">
+        <div class="bg-sparta-dark border-2 border-sparta-gold p-8 max-w-lg text-center shadow-2xl shadow-sparta-red/50 mx-4">
+            <i data-lucide="shield" class="w-16 h-16 text-sparta-gold mx-auto mb-4"></i>
+            <h2 class="text-3xl font-cinzel text-sparta-gold mb-4">Wstęp tylko dla Wojowników</h2>
+            <p class="text-gray-300 mb-6">Strona zawiera treści dotyczące specjalistycznych produktów farmaceutycznych dla mężczyzn. Czy masz ukończone 18 lat i jesteś gotów na spartańską kurację?</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="closeAgeGate()" class="bg-sparta-red hover:bg-red-800 text-white font-cinzel font-bold py-3 px-8 border border-sparta-gold transition-colors">
+                    TAK, JESTEM WOJOWNIKIEM (18+)
+                </button>
+                <button onclick="window.location.href='https://google.com'" class="bg-transparent hover:bg-gray-800 text-gray-400 font-cinzel py-3 px-8 border border-gray-600 transition-colors">
+                    NIE, WRACAM DO MATKI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-sparta-dark/95 border-b border-sparta-gold/30 backdrop-blur-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="swords" class="w-8 h-8 text-sparta-red"></i>
+                    <span class="font-cinzel font-bold text-2xl tracking-widest text-sparta-light">
+                        SPARTAKUS <span class="text-sparta-gold text-sm align-top">Sp. z o.o.</span>
+                    </span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#o-nas" class="text-gray-300 hover:text-sparta-gold font-cinzel tracking-wider transition-colors">O firmie</a>
+                    <a href="#produkty" class="text-gray-300 hover:text-sparta-gold font-cinzel tracking-wider transition-colors">Arsenał (Produkty)</a>
+                    <a href="#elizjum" class="text-gray-300 hover:text-sparta-gold font-cinzel tracking-wider transition-colors">Dom Weterana</a>
+                    <a href="#kontakt" class="text-gray-300 hover:text-sparta-gold font-cinzel tracking-wider transition-colors">Kontakt</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center pt-20 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-sparta-dark"></div>
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
+            <div class="mb-6 flex justify-center">
+                <div class="p-4 border-2 border-sparta-gold rounded-full bg-sparta-dark/50 inline-block">
+                    <img src="https://api.iconify.design/game-icons:spartan-helmet.svg?color=%23D4AF37" alt="Hełm Spartański" class="w-20 h-20">
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-cinzel font-black mb-6 tracking-tight text-white uppercase drop-shadow-2xl">
+                Twoje Zdrowie.<br>
+                <span class="gold-gradient">Twoja Potęga.</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 font-light max-w-3xl mx-auto">
+                Innowacyjna farmacja oparta na niezłomnych zasadach. Przywracamy mężczyznom witalność, siłę i godność z jaką walczyli pod Termopilami.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#produkty" class="bg-sparta-gold text-sparta-dark hover:bg-yellow-400 font-cinzel font-bold py-4 px-10 text-lg uppercase tracking-wider transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                    Poznaj nasz Arsenał
+                </a>
+                <a href="#elizjum" class="border-2 border-sparta-red text-white hover:bg-sparta-red font-cinzel font-bold py-4 px-10 text-lg uppercase tracking-wider transition-all">
+                    Odkryj Elizjum
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produkty" class="py-24 bg-sparta-dark relative">
+        <!-- Decorative spear border top -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sparta-gold to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-cinzel text-sparta-gold mb-4 uppercase">Arsenał Medyczny</h2>
+                <div class="w-24 h-1 bg-sparta-red mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Innowacyjne rozwiązania farmakologiczne dla współczesnych wojowników. Bez kompromisów, bez słabości.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Product 1: Jebunazol -->
+                <div class="bg-[#1a1a1a] border border-gray-800 hover:border-sparta-red transition-all duration-500 group overflow-hidden relative">
+                    <div class="absolute top-0 right-0 bg-sparta-red text-white font-cinzel font-bold py-1 px-4 text-sm z-10">Rx - Na Receptę</div>
+                    <div class="h-64 bg-gradient-to-br from-gray-900 to-sparta-red/20 relative flex items-center justify-center overflow-hidden">
+                        <i data-lucide="flame" class="w-32 h-32 text-sparta-red opacity-20 absolute scale-150 group-hover:scale-110 transition-transform duration-700"></i>
+                        <div class="relative z-10 text-center">
+                            <h3 class="text-5xl font-cinzel font-black tracking-widest text-white drop-shadow-lg group-hover:text-sparta-red transition-colors">JEBUNAZOL™</h3>
+                            <p class="text-sparta-gold font-bold mt-2 font-cinzel tracking-widest">500mg | Sildenafilum Spartanicum</p>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="sword" class="text-sparta-red w-6 h-6"></i>
+                            <h4 class="text-2xl font-cinzel text-sparta-light">Lek na potencję</h4>
+                        </div>
+                        <p class="text-gray-400 mb-6 min-h-[80px]">
+                            Gdy trąby wzywają do bitwy, Twój oręż musi być gotowy. Jebunazol™ to potężne uderzenie w problemy z erekcją. Klinicznie udowodniona skuteczność, która pozwoli Ci stać prosto jak spartańska dzida i nie ugiąć się przed żadnym wyzwaniem w sypialni.
+                        </p>
+                        <ul class="space-y-2 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-sparta-gold w-4 h-4"></i> Natychmiastowa gotowość bojowa</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-sparta-gold w-4 h-4"></i> Twardość spiżowej tarczy</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-sparta-gold w-4 h-4"></i> Długotrwałe oblężenie bez zmęczenia</li>
+                        </ul>
+                        <button class="w-full bg-transparent border-2 border-sparta-red text-sparta-red hover:bg-sparta-red hover:text-white font-cinzel font-bold py-3 uppercase tracking-wider transition-colors">
+                            Kup w Aptece
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Jeb z Dzidy -->
+                <div class="bg-[#1a1a1a] border border-gray-800 hover:border-sparta-gold transition-all duration-500 group overflow-hidden relative">
+                    <div class="absolute top-0 right-0 bg-sparta-gold text-sparta-dark font-cinzel font-bold py-1 px-4 text-sm z-10">Suplement Diety</div>
+                    <div class="h-64 bg-gradient-to-bl from-gray-900 to-sparta-gold/10 relative flex items-center justify-center overflow-hidden">
+                        <img src="https://api.iconify.design/game-icons:spear-head.svg?color=%23D4AF37" alt="Dzida" class="w-32 h-32 opacity-10 absolute scale-150 group-hover:scale-110 transition-transform duration-700">
+                        <div class="relative z-10 text-center">
+                            <h3 class="text-4xl md:text-5xl font-cinzel font-black tracking-widest text-white drop-shadow-lg group-hover:text-sparta-gold transition-colors">JEB Z DZIDY</h3>
+                            <p class="text-gray-400 font-bold mt-2 font-cinzel tracking-widest">Forte | Kompleks na Prostatę</p>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="shield-check" class="text-sparta-gold w-6 h-6"></i>
+                            <h4 class="text-2xl font-cinzel text-sparta-light">Zdrowie Prostaty</h4>
+                        </div>
+                        <p class="text-gray-400 mb-6 min-h-[80px]">
+                            Najlepszą obroną jest atak. "Jeb z Dzidy" to bezkompromisowy suplement diety chroniący męski rdzeń dowodzenia. Uderza w przerost prostaty z siłą spartańskiej falangi. Standaryzowane ekstrakty roślinne zapewniają swobodę i komfort godny dowódcy.
+                        </p>
+                        <ul class="space-y-2 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-sparta-red w-4 h-4"></i> Potężny strumień falangi</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-sparta-red w-4 h-4"></i> Nocny spokój wodza (brak pobudek)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-sparta-red w-4 h-4"></i> Ochrona strategicznego gruczołu</li>
+                        </ul>
+                        <button class="w-full bg-sparta-gold hover:bg-yellow-500 text-sparta-dark font-cinzel font-bold py-3 uppercase tracking-wider transition-colors">
+                            Zamów do Koszar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section: Retirement Home -->
+    <section id="elizjum" class="py-24 relative overflow-hidden">
+        <!-- Background image with heavy overlay -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-sparta-dark via-sparta-dark/90 to-sparta-red/80 mix-blend-multiply"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <div class="lg:w-1/2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-1 bg-sparta-gold"></div>
+                        <span class="text-sparta-gold font-cinzel font-bold tracking-widest uppercase">Usługi Premium</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-cinzel font-black text-white mb-6 leading-tight">
+                        Ekskluzywny Dom Spokojnej Starości<br>
+                        <span class="text-sparta-red drop-shadow-[0_0_10px_rgba(139,0,0,0.8)]">"SPARTAŃSKIE ELIZJUM"</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-6 font-light">
+                        Każdy wojownik po wygranej kampanii życiowej zasługuje na odpoczynek w warunkach godnych bogów Olimpu. Nasz ośrodek to zamknięta, ekskluzywna enklawa przeznaczona WYŁĄCZNIE dla mężczyzn.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Zapewniamy nie tylko luksusowe komnaty i wykwintną strawę, ale przede wszystkim najwyższej klasy opiekę. Nasz rygorystycznie wyselekcjonowany personel medyczny składa się z wysoce wykwalifikowanych, <strong>atrakcyjnych pielęgniarek</strong>, które dbają o morale weteranów w specjalnie zaprojektowanych, ergonomicznych uniformach (z naciskiem na krótkie, przewiewne spódniczki medyczne - dla maksymalnej swobody ruchów podczas ratowania życia).
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-10">
+                        <div class="bg-black/50 p-4 border-l-2 border-sparta-gold">
+                            <i data-lucide="heart-pulse" class="text-sparta-gold w-8 h-8 mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-white">Troskliwa Opieka</h4>
+                            <p class="text-sm text-gray-400">Całodobowy monitoring funkcji życiowych przez anielski personel.</p>
+                        </div>
+                        <div class="bg-black/50 p-4 border-l-2 border-sparta-red">
+                            <i data-lucide="wine" class="text-sparta-red w-8 h-8 mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-white">Uczty Weteranów</h4>
+                            <p class="text-sm text-gray-400">Nielimitowany ambrozja, nektar oraz nasze firmowe suplementy.</p>
+                        </div>
+                    </div>
+
+                    <button class="bg-sparta-red hover:bg-red-800 text-white border border-sparta-gold font-cinzel font-bold py-4 px-8 uppercase tracking-widest transition-all shadow-lg shadow-sparta-red/30">
+                        Zarezerwuj Komnatę
+                    </button>
+                </div>
+
+                <div class="lg:w-1/2 relative">
+                    <!-- Stylized visual representation -->
+                    <div class="greek-border p-2 bg-sparta-dark relative rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="[Obraz: Luksusowy obiekt medyczny]" class="w-full h-auto grayscale contrast-125 mix-blend-luminosity opacity-80">
+                        <div class="absolute inset-0 bg-sparta-red/20 mix-blend-color"></div>
+                        
+                        <!-- Overlay text badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-sparta-gold text-sparta-dark p-6 shadow-2xl">
+                            <i data-lucide="star" class="w-8 h-8 mx-auto mb-2"></i>
+                            <p class="font-cinzel font-black text-xl text-center leading-none">5 GWIAZDEK<br><span class="text-sm font-normal">Standard Obozowy</span></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Medical Disclaimer -->
+    <footer id="kontakt" class="bg-black pt-16 pb-8 border-t-4 border-sparta-red relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i data-lucide="swords" class="w-8 h-8 text-sparta-gold"></i>
+                        <span class="font-cinzel font-bold text-2xl text-white">SPARTAKUS <span class="text-sparta-red">Pharma</span></span>
+                    </div>
+                    <p class="text-gray-500 mb-6 max-w-sm">
+                        Tworzymy pigułki twarde jak tarcze i ostre jak włócznie. Podmiot farmaceutyczny nr 1 dla prawdziwych mężczyzn, z siedzibą na Peloponezie (oddział w Polsce).
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-sparta-gold hover:text-black transition-colors text-gray-400"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-sparta-gold hover:text-black transition-colors text-gray-400"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-sparta-gold hover:text-black transition-colors text-gray-400"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-cinzel font-bold text-sparta-light mb-6 uppercase">Kontakt do Dowództwa</h4>
+                    <ul class="space-y-4 text-gray-500">
+                        <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-sparta-red"></i> ul. Termopilska 300, 00-001 Sparta</li>
+                        <li class="flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5 text-sparta-red"></i> +48 300 300 300</li>
+                        <li class="flex items-center gap-3"><i data-lucide="mail" class="w-5 h-5 text-sparta-red"></i> dowodztwo@spartakus.pl</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-cinzel font-bold text-sparta-light mb-6 uppercase">Na Skróty</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="#" class="hover:text-sparta-gold transition-colors">Dla Inwestorów</a></li>
+                        <li><a href="#" class="hover:text-sparta-gold transition-colors">Kariera (Szukamy Pielęgniarek)</a></li>
+                        <li><a href="#" class="hover:text-sparta-gold transition-colors">Badania Kliniczne</a></li>
+                        <li><a href="#" class="hover:text-sparta-gold transition-colors">Polityka Prywatności</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Mandatory Pharma Disclaimer Container -->
+            <div class="border border-gray-800 p-6 bg-gray-900/50 rounded-sm mb-8 text-center">
+                <p class="text-xs md:text-sm text-gray-400 uppercase font-bold tracking-wide leading-relaxed">
+                    Przed użyciem zapoznaj się z treścią ulotki dołączonej do opakowania bądź skonsultuj się z lekarzem lub farmaceutą, gdyż każdy lek (a w szczególności Jebunazol) niewłaściwie stosowany zagraża Twojemu życiu lub zdrowiu. <br>
+                    <span class="text-sparta-red mt-2 block">Ostrzeżenie: Przedawkowanie może skutkować niekontrolowanym rozbiciem namiotu w miejscach publicznych oraz nagłą chęcią podbicia Persji.</span>
+                </p>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-600">
+                <p>&copy; 2026 Spartakus Sp. z o.o. Wszelkie prawa zastrzeżone prawem miecza.</p>
+                <p class="mt-2 md:mt-0 font-cinzel">Zaprojektowane w Spartyku</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-sparta-dark');
+                navbar.classList.remove('bg-sparta-dark/95');
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('shadow-sparta-red/20');
+            } else {
+                navbar.classList.remove('bg-sparta-dark');
+                navbar.classList.add('bg-sparta-dark/95');
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('shadow-sparta-red/20');
+            }
+        });
+
+        // Age Gate Logic
+        function closeAgeGate() {
+            document.getElementById('age-gate').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Prevent scrolling while age gate is open
+        document.body.style.overflow = 'hidden';
+
+        // Smooth Scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // adjust for sticky navbar
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
